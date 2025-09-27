@@ -1,4 +1,3 @@
-// src/data/projects.ts
 export interface Achievement {
   type: "visitors" | "users" | "downloads" | "stars";
   count: number;

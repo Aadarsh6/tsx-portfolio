@@ -1,4 +1,3 @@
-// src/components/Section/CraftsmanWorkshop.tsx
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { skillsData } from '../../data/Skills';
@@ -17,7 +16,6 @@ const CraftsmanWorkshop = () => {
 
     return (
         <section className="min-h-screen bg-slate-900 relative overflow-hidden py-20">
-            {/* Section Header */}
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}

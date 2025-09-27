@@ -1,9 +1,7 @@
-// src/components/Section/ProjectShowcase.tsx
 import  { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Users, Eye, Download, Star, ChevronDown } from 'lucide-react';
 import { projectsData } from '../../data/project';
-// import { projectsData } from '../../data/projects';
 
 const ProjectShowcase = () => {
     const [expandedProjects, setExpandedProjects] = useState(false);
