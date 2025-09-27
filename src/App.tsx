@@ -1,8 +1,10 @@
+// src/App.tsx - Complete Portfolio
 import Navigation from './components/layout/Navigation';
-import BuilderJourney from './components/Section/BuilderJourney';
 import CodeGenesisHero from './components/Section/CodeGenesisHero';
 import CraftsmanWorkshop from './components/Section/CraftsmanWorkshop';
 import ProjectShowcase from './components/Section/ProjectShowcase';
+import BuilderJourney from './components/Section/BuilderJourney';
+import ContactCanvas from './components/Section/ContactCanvas';
 
 export default function App() {
   return (
@@ -11,14 +13,20 @@ export default function App() {
       <CodeGenesisHero />
       <CraftsmanWorkshop />
       <ProjectShowcase />
-      <BuilderJourney/>
+      <BuilderJourney />
+      <ContactCanvas />
       
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-4xl font-bold mb-4 text-green-400">Project blog</h2>
-          <p className="text-gray-400 text-xl">Ready to build the accordion magic...</p>
+      {/* Footer */}
+      <footer className="bg-slate-900 border-t border-slate-700 py-8">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <p className="text-gray-400">
+            Crafted with ❤️ by Aadarsh Mishra • {new Date().getFullYear()}
+          </p>
+          <p className="text-gray-500 text-sm mt-2">
+            Built with React, TypeScript, Tailwind CSS & Framer Motion
+          </p>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
