@@ -1,4 +1,5 @@
 import Navigation from './components/layout/Navigation';
+import BuilderJourney from './components/Section/BuilderJourney';
 import CodeGenesisHero from './components/Section/CodeGenesisHero';
 import CraftsmanWorkshop from './components/Section/CraftsmanWorkshop';
 import ProjectShowcase from './components/Section/ProjectShowcase';
@@ -10,6 +11,7 @@ export default function App() {
       <CodeGenesisHero />
       <CraftsmanWorkshop />
       <ProjectShowcase />
+      <BuilderJourney/>
       
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center">

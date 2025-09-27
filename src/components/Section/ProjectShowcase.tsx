@@ -1,4 +1,4 @@
-import  { useState } from 'react';
+import  { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Users, Eye, Download, Star, ChevronDown } from 'lucide-react';
 import { projectsData } from '../../data/project';
@@ -6,9 +6,11 @@ import { projectsData } from '../../data/project';
 const ProjectShowcase = () => {
     const [expandedProjects, setExpandedProjects] = useState(false);
     const [hoveredProject, setHoveredProject] = useState<string | null>(null);
-
+    
     const featuredProjects = projectsData.filter(project => project.featured);
     const additionalProjects = projectsData.filter(project => !project.featured);
+
+    const additionalProjectsRef = useRef<HTMLDivElement | null>(null)
 
     const getAchievementIcon = (type: string) => {
     switch (type) {
@@ -19,6 +21,21 @@ const ProjectShowcase = () => {
         default: return <Eye className="w-4 h-4" />;
     }
   };
+
+  //Scroll to view project
+
+  useEffect(()=>{
+    if(expandedProjects && additionalProjectsRef.current){
+        const timeout = setTimeout(()=>{
+            if(!additionalProjectsRef.current) return
+            additionalProjectsRef.current.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            });
+        }, 500)
+        return ()=> clearTimeout(timeout)
+    }
+  },[expandedProjects])
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -197,6 +214,7 @@ const ProjectShowcase = () => {
       <AnimatePresence>
         {expandedProjects && (
           <motion.div
+            ref={additionalProjectsRef}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -207,6 +225,7 @@ const ProjectShowcase = () => {
               {additionalProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
+                //   ref={index === 0 ? additionalProjectsRef : null}
                   className="bg-slate-900/30 border border-slate-700 rounded-lg p-6 hover:border-green-400/30 transition-all duration-300"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
